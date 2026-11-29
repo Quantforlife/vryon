@@ -32,9 +32,12 @@ URL and a custom domain. Keep `base: "./"` in `vite.config.ts`. Files placed
 under `assets/` are copied to the build output; for example, the teaser video
 is served from `dist/videos/vyron-teaser.mp4`.
 
-## 2. Add the Pages deployment workflow
+## 2. Confirm the Pages deployment workflow
 
-Create `.github/workflows/pages.yml` with this content:
+The repository includes `.github/workflows/pages.yml`. It builds the site and
+deploys `dist/` when commits are pushed to `main` or `Deployed-vite`, and can
+also be started manually from the Actions tab. If recreating the workflow,
+use this content:
 
 ```yaml
 name: Deploy GitHub Pages
@@ -94,14 +97,16 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-If the repository's publishing branch is not `main`, change the branch under
-`on.push.branches` to match it. Commit and push this workflow to GitHub.
+If using a different publishing branch, update `on.push.branches` to match.
+Commit and push the workflow to GitHub.
 
 ## 3. Enable GitHub Actions as the Pages source
 
 1. Open the `Quantforlife/vryon` repository on GitHub.
 2. Go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Under **Build and deployment → Source**, select **GitHub Actions** (the
+   current repository is configured to publish the `Deployed-vite` branch
+   directly; that legacy source does not compile TypeScript or bundle CSS).
 4. Open the **Actions** tab and watch the **Deploy GitHub Pages** workflow.
    The build and deploy jobs must both complete successfully.
 5. Open the site URL shown in the deploy job. The default project URL should be
