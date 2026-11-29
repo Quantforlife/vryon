@@ -437,6 +437,35 @@ section {
   margin-top: 1.6rem;
 }
 
+#cta.has-waitlists {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+}
+
+.info-dialog {
+  width: min(25rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 2rem;
+  border: 1px solid var(--gr);
+  background: #0a0a0c;
+  color: var(--of);
+  text-align: center;
+}
+
+.info-dialog::backdrop {
+  background: rgba(0, 0, 0, .8);
+}
+
+.info-dialog h2 {
+  margin: 0 0 1rem;
+}
+
+.info-dialog p {
+  margin-bottom: 1.5rem;
+}
+
 #social a {
   color: var(--of);
   margin: 0 .7rem;
