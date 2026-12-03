@@ -141,6 +141,29 @@ h2 {
   font-size: clamp(1.6rem, 3.6vw, 2.8rem);
 }
 
+.college-heading {
+  display: grid;
+  grid-template-columns: clamp(3.2rem, 7vw, 5.25rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.8rem, 2vw, 1.4rem);
+  width: min(100%, 46rem);
+}
+
+.college-heading img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: .3rem;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(233, 230, 225, .25);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+}
+
+.college-heading span {
+  min-width: 0;
+}
+
 dd {
   color: var(--of);
 }
@@ -282,7 +305,8 @@ dd {
   justify-content: space-between;
   align-items: center;
   padding: 1.1rem clamp(1rem, 4vw, 3rem);
-  background: linear-gradient(rgba(0, 0, 0, .7), transparent);
+  background: rgba(7, 7, 8, .68);
+  border-bottom: 1px solid rgba(233, 230, 225, .08);
 }
 
 .logo {
@@ -401,8 +425,19 @@ section {
 }
 
 .cards > * {
-  background: #0a0a0ce0;
+  background: linear-gradient(135deg, rgba(30, 30, 34, .78), rgba(10, 10, 12, .72));
+  background-size: 180% 180%;
+  background-position: 0 0;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
   padding: 1.2rem;
+  transition: transform .35s var(--ease), background-position .7s var(--ease), box-shadow .35s var(--ease);
+}
+
+.cards > *:hover {
+  transform: translateY(-3px);
+  background-position: 100% 100%;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
 }
 
 .cards.small {
@@ -449,6 +484,95 @@ footer {
   background: var(--bg);
 }
 
+#modal:not([open]) {
+  display: none;
+}
+
+#modal[open] {
+  display: block;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  width: min(28rem, calc(100vw - 2.5rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  margin: 0;
+  padding: clamp(1.6rem, 5vw, 2.5rem);
+  transform: translate(-50%, -50%);
+  color: var(--of);
+  text-align: center;
+  background: linear-gradient(145deg, rgba(30, 30, 34, .9), rgba(8, 8, 10, .84));
+  border: 1px solid rgba(233, 230, 225, .2);
+  border-radius: 4px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55), inset 0 1px rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  animation: modal-enter .42s var(--ease) both;
+}
+
+.modal h3 {
+  margin-bottom: .65rem;
+  font: 400 clamp(1.6rem, 5vw, 2.2rem)/1.1 var(--serif);
+}
+
+.modal .btn {
+  margin-top: 1.5rem;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, .72);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: backdrop-enter .3s ease both;
+}
+
+.modal.is-closing {
+  animation: modal-exit .2s ease both;
+}
+
+.modal.is-closing::backdrop {
+  animation: backdrop-exit .2s ease both;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 18px)) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes modal-exit {
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 10px)) scale(.98);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-exit {
+  to {
+    opacity: 0;
+  }
+}
+
 /* ---------- 8. Scroll reveal ---------- */
 .rv {
   opacity: 0;
@@ -464,7 +588,9 @@ footer {
   #links {
     position: fixed;
     inset: 0 0 0 30%;
-    background: #050506f7;
+    background: rgba(5, 5, 6, .9);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
     flex-direction: column;
     align-items: flex-start;
     padding: 5rem 2rem;
@@ -479,6 +605,10 @@ footer {
   .panel.right {
     align-items: flex-start;
     text-align: left;
+  }
+
+  .college-heading {
+    width: 100%;
   }
 
   .meta {
@@ -512,5 +642,11 @@ footer {
   .rv {
     opacity: 1;
     transform: none;
+  }
+
+  .modal,
+  .modal::backdrop,
+  .modal.is-closing {
+    animation: none;
   }
 }

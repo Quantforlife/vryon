@@ -14,10 +14,13 @@
   var modal = document.getElementById("modal");
   var modalTitle = document.getElementById("modalTitle");
   var modalSub = document.getElementById("modalSub");
+  var modalCloseTimer;
 
   /* ---------- Popup ---------- */
   function openModal(title, sub) {
     if (!modal) return;
+    window.clearTimeout(modalCloseTimer);
+    modal.classList.remove("is-closing");
     modalTitle.textContent = title;
     modalSub.textContent = sub;
     if (typeof modal.showModal === "function") {
@@ -29,12 +32,30 @@
 
   function closeModal() {
     if (!modal) return;
-    if (typeof modal.close === "function") modal.close();
-    else modal.removeAttribute("open");
+    if (!modal.open && !modal.hasAttribute("open")) return;
+    if (modal.classList.contains("is-closing")) return;
+
+    function finishClose() {
+      window.clearTimeout(modalCloseTimer);
+      modal.classList.remove("is-closing");
+      if (typeof modal.close === "function") modal.close();
+      else modal.removeAttribute("open");
+    }
+
+    modal.classList.add("is-closing");
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishClose();
+    } else {
+      modalCloseTimer = window.setTimeout(finishClose, 240);
+    }
   }
 
   if (modal) {
     document.getElementById("modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      closeModal();
+    });
     // Click on the dark backdrop (outside the card) closes it. Esc works natively.
     modal.addEventListener("click", function (e) {
       if (e.target === modal) closeModal();
@@ -80,7 +101,8 @@
       slot.id = "logoSlot";
       slot.className = "logo-slot mono";
       slot.textContent = "OFFICIAL COLLEGE LOGO — TO BE SUPPLIED";
-      logo.replaceWith(slot);
+      logo.parentElement.insertAdjacentElement("afterend", slot);
+      logo.remove();
     };
     if (logo.complete && logo.naturalWidth === 0) showSlot();
     else logo.addEventListener("error", showSlot, { once: true });
