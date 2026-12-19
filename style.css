@@ -589,6 +589,24 @@ footer {
   font: 400 clamp(1.6rem, 5vw, 2.2rem)/1.1 var(--serif);
 }
 
+.modal-contact-option {
+  display: grid;
+  gap: .2rem;
+  margin-top: 1.1rem;
+}
+
+.modal-contact-label {
+  color: var(--gr);
+  font-size: .68rem;
+  letter-spacing: .14em;
+}
+
+.modal-contact-option a {
+  color: var(--of);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
 .modal .btn {
   margin-top: 1.5rem;
 }
